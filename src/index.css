@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* ── Tailwind v4: theme tokens (replaces tailwind.config.js theme.extend) ── */
+@theme {
+  --color-background: #0f172a;
+  --color-surface: rgba(30, 41, 59, 0.7);
+
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+
+  --color-secondary-500: #8b5cf6;
+  --color-secondary-600: #7c3aed;
+
+  --font-family-sans: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-white font-sans antialiased overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+  }
+
+  .glass-input {
+    @apply bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-600 to-secondary-600 hover:from-primary-500 hover:to-secondary-500 text-white font-medium py-2.5 px-4 rounded-lg shadow-lg shadow-primary-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0;
+  }
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+@keyframes scan {
+  0%, 100% { transform: translateY(-100%); }
+  50%       { transform: translateY(100%);  }
+}
